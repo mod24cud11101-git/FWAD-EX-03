@@ -1,36 +1,70 @@
-Ex 03 - CRUD Web Application Development Using Django
 
-AIM
+# Ex 03 - CRUD Web Application Development Using Django
 
+## AIM
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
 
-DESIGN STEPS
+## DESIGN STEPS
 
-Step 1: Create a Django project and an application.
+1. Create a Django project named `studentproject` and an application named `students`.
+2. Define the Student model with Name and Email fields.
+3. Run migrations to create the database table.
+4. Configure URL routing for Home, Add, Update, and Delete operations.
+5. Create the home() view to retrieve and display all student records.
+6. Create the add operation to insert a new student record.
+7. Create the update() view to modify an existing student record using its ID.
+8. Create the delete() view to remove a student record using its ID.
+9. Design HTML pages with forms and buttons for CRUD operations.
+10. Run the Django development server and test all CRUD operations.
 
-Step 2:Define the Student model with the required fields (Name and Email).
+## PROGRAM
 
-Step 3:Run migrations to create the database table.
+### 1. Student Model
+File: `students/models.py`
 
-Step 4:Configure URL routing for Home, Add, Update, and Delete operations.
+Defines the Student model with Name and Email fields.
 
-Step 5:Create the home() view to retrieve and display all student records.
+### 2. Views
+File: `students/views.py`
 
-Step 6:Create the add() view to insert a new student record into the database.
+Implements the Home, Create, Update, and Delete operations.
 
-Step 7:Create the update() view to modify an existing student record using its ID.
+### 3. URL Configuration
+Files: `students/urls.py` and `studentproject/urls.py`
 
-Step 8:Create the delete() view to remove a student record using its ID.
+Connects the application views to their respective URLs.
 
-Step 9:Design the HTML page with separate forms/buttons for Add, View, Update, and Delete operations.
+### 4. HTML Templates
+- `students/templates/students/home.html`
+- `students/templates/students/update.html`
 
-Step 10:Run the Django development server and perform all CRUD operations through the web browser.
+Provides the user interface for managing student records.
 
-PROGRAM
+## EXECUTION
 
-OUTPUT
+Run the following commands:
 
-RESULT
+```bash
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
+```
 
-A Django-based CRUD web application was successfully developed to perform Create, Read, Update, and Delete operations on student records using SQLite as the backend database.
+Open the application in a browser:
 
+`http://127.0.0.1:8000/`
+
+## OUTPUT
+
+### Create and Read
+![Create and Read](output/output1.png)
+
+### Update
+![Update](output/output2.png)
+
+### Delete
+![Delete](output/output3.png)
+
+## RESULT
+
+A Django-based CRUD web application was successfully developed using HTML and SQLite. All four operations — Create, Read, Update, and Delete — were implemented and tested successfully.
